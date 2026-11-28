@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Mahakal Aarti Auto-Booker",
+  "version": "1.2",  
+  "description": "Auto-refresh, autofill, and submit Bhasma, Sandhya, and Shayan Aarti bookings.",
+  "permissions": ["storage", "activeTab", "tabs", "scripting"],
+  "host_permissions": ["*://*.shrimahakaleshwar.mp.gov.in/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Mahakal Auto-Booker"    
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.shrimahakaleshwar.mp.gov.in/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mahakal Auto-Booker</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      width: 390px;
+      margin: 0;
+      padding: 12px;
+      background: #fdfaf5;
+      color: #222;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: #8b1e16;
+      border-bottom: 2px solid #e2c08d;
+      padding-bottom: 6px;
+    }
+    .top-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .field-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: #555;
+    }
+    select, input[type="text"], input[type="number"] {
+      padding: 6px 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 12px;
+      background: #fff;
+    }
+    .visitor-card {
+      background: #fff;
+      border: 1px solid #e0d4c3;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .visitor-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #8b1e16;
+      margin-bottom: 6px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .photo-status {
+      font-size: 11px;
+      color: #2e7d32;
+      margin-top: 2px;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      position: sticky;
+      bottom: 0;
+      background: #fdfaf5;
+      padding-top: 6px;
+    }
+    button {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    #saveBtn { background: #1976d2; color: #fff; }
+    #startBtn { background: #2e7d32; color: #fff; }
+    #stopBtn { background: #c62828; color: #fff; }
+    #msg {
+      font-size: 11px;
+      margin-top: 6px;
+      text-align: center;
+      font-weight: 600;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h2>Mahakal Aarti Auto-Booker</h2>
+
+  <div class="top-bar">
+    <div class="field-group" style="flex: 1.5;">
+      <label for="aartiType">Select Aarti</label>
+      <select id="aartiType">
+        <option value="bhasmaarti">Tatkal Bhasmaarti (8:00 AM)</option>
+        <option value="sandhya-aarti">Sandhya Aarti (12:00 PM)</option>
+        <option value="shayan-aarti">Shayan Aarti (4:00 PM)</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="numPersons">Visitors (1–5)</label>
+      <select id="numPersons">
+        <option value="1">1</option>
+        <option value="2" selected>2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="visitorsContainer"></div>
+
+  <div class="actions">
+    <button id="saveBtn" type="button">Save Details</button>
+    <button id="startBtn" type="button">Start Auto-Booker</button>
+    <button id="stopBtn" type="button">Stop</button>
+  </div>
+  <div id="msg"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
