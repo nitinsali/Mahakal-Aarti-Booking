@@ -7,7 +7,7 @@
     "48": "icons/icon128.png",
     "128": "icons/icon128.png"
   },
-  "description": "Auto-refresh, autofill, and submit Bhasma, Sandhya, and Shayan Aarti bookings.",
+  "description": "Shri Mahakaleshwar Temple Aarti bookings extension featuring live slot countdowns, audio/voice alerts, AES-256 encrypted visitor profiles, and automated form filling.",
   "permissions": ["storage", "activeTab", "tabs", "scripting"],
   "host_permissions": ["*://*.shrimahakaleshwar.mp.gov.in/*"],
   "action": {
