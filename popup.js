@@ -132,12 +132,18 @@ const settingsView = document.getElementById("settingsView");
 const appView = document.getElementById("appView");
 const settingsBtn = document.getElementById("settingsBtn");
 const lockBtn = document.getElementById("lockBtn");
+const biggerTextCheck = document.getElementById("biggerTextCheck");
 
 const aartiSelect = document.getElementById("aartiType");
 const numSelect = document.getElementById("numPersons");
 const container = document.getElementById("visitorsContainer");
 const msgEl = document.getElementById("msg");
 const settingsMsgEl = document.getElementById("settingsMsg");
+
+function applyBiggerText(enabled) {
+  document.body.classList.toggle("bigger-text", Boolean(enabled));
+  if (biggerTextCheck) biggerTextCheck.checked = Boolean(enabled);
+}
 
 function showMsg(text, isError = false) {
   if (!msgEl) return;
@@ -250,7 +256,8 @@ function updatePopupCountdown() {
 
   slotTitle.textContent = title;
 
-  if (h === hour && m <= 25) {
+  // Active 10-minute booking window
+  if (h === hour && m < 10) {
     const openedAt = new Date(now);
     openedAt.setHours(hour, 0, 0, 0);
     slotCard.className = "slot-card open";
@@ -392,12 +399,17 @@ async function collectFormData() {
   savedConfig.visitors = visitors;
 }
 
-// --- Settings (Export / Import) Handlers ---
+// --- Settings (Display, Export / Import) Handlers ---
+biggerTextCheck.addEventListener("change", async () => {
+  const enabled = biggerTextCheck.checked;
+  applyBiggerText(enabled);
+  await chrome.storage.local.set({ mahakalUiPrefs: { biggerText: enabled } });
+});
+
 settingsBtn.addEventListener("click", async () => {
   if (!settingsView.classList.contains("hidden")) {
     showAppView();
   } else {
-    // Capture any latest unsaved form edits before opening Settings
     await collectFormData();
     showSettingsView();
   }
@@ -484,7 +496,6 @@ async function handleConfirmImport() {
       isRunning: false
     };
 
-    // Re-encrypt restored data under the currently active master password
     await encryptAndSaveVault(savedConfig);
 
     pendingImportVault = null;
@@ -583,7 +594,7 @@ document.getElementById("cancelResetBtn").addEventListener("click", () => {
 });
 
 document.getElementById("confirmResetBtn").addEventListener("click", async () => {
-  await chrome.storage.local.clear();
+  await chrome.storage.local.remove(["mahakalVault", "mahakalConfig"]);
   await chrome.storage.session.clear();
   savedConfig = createEmptyConfig();
   activeSessionKey = null;
@@ -670,6 +681,9 @@ numSelect.addEventListener("change", () => {
 
 // --- Startup Initialization ---
 (async function initPopup() {
+  const { mahakalUiPrefs } = await chrome.storage.local.get("mahakalUiPrefs");
+  applyBiggerText(Boolean(mahakalUiPrefs?.biggerText));
+
   const sessionData = await chrome.storage.session.get([
     "mahakalConfig",
     "mahakalSessionKey",

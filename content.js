@@ -207,13 +207,13 @@
     const s = d.getSeconds();
 
     if (aartiType === "bhasmaarti") {
-      return (h === 7 && m === 59 && s >= 57) || (h === 8 && m <= 25);
+      return (h === 7 && m === 59 && s >= 57) || (h === 8 && m <= 10);
     }
     if (aartiType === "sandhya-aarti") {
-      return (h === 11 && m === 59 && s >= 57) || (h === 12 && m <= 25);
+      return (h === 11 && m === 59 && s >= 57) || (h === 12 && m <= 10);
     }
     if (aartiType === "shayan-aarti") {
-      return (h === 15 && m === 59 && s >= 57) || (h === 16 && m <= 25);
+      return (h === 15 && m === 59 && s >= 57) || (h === 16 && m <= 10);
     }
     return true;
   }

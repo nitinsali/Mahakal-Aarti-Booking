@@ -158,6 +158,23 @@
       font-weight: 700;
       color: #333;
     }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #222;
+      cursor: pointer;
+      margin: 0;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: #8b1e16;
+      cursor: pointer;
+      margin: 0;
+    }
     .settings-btn-row {
       display: flex;
       gap: 8px;
@@ -182,6 +199,25 @@
       text-align: center;
       font-weight: 600;
       min-height: 14px;
+    }
+    .disclaimer-box {
+      border-top: 1px solid #e6dfd5;
+      padding-top: 10px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: #555;
+      line-height: 1.45;
+    }
+    .disclaimer-box strong {
+      color: #8b1e16;
+    }
+    .disclaimer-box p {
+      margin: 0 0 6px;
+    }
+    .disclaimer-box p:last-child {
+      margin-bottom: 0;
+      color: #777;
+      font-size: 10px;
     }
     /* Main App Styles */
     .top-bar {
@@ -319,6 +355,40 @@
       font-weight: 600;
       color: #333;
     }
+
+    /* Bigger Text Mode */
+    body.bigger-text {
+      width: 430px;
+    }
+    body.bigger-text h2 { font-size: 18px; }
+    body.bigger-text .icon-btn { font-size: 13px; padding: 4px 10px; }
+    body.bigger-text .auth-title,
+    body.bigger-text .settings-title,
+    body.bigger-text .settings-heading { font-size: 15px; }
+    body.bigger-text .auth-desc,
+    body.bigger-text .settings-desc,
+    body.bigger-text .disclaimer-box,
+    body.bigger-text .confirm-reset p { font-size: 13px; }
+    body.bigger-text .disclaimer-box p:last-child { font-size: 12px; }
+    body.bigger-text .checkbox-row { font-size: 14px; }
+    body.bigger-text .checkbox-row input[type="checkbox"] { width: 18px; height: 18px; }
+    body.bigger-text label { font-size: 13px; }
+    body.bigger-text select,
+    body.bigger-text input[type="text"],
+    body.bigger-text input[type="number"],
+    body.bigger-text .auth-input { font-size: 14px; padding: 7px 9px; }
+    body.bigger-text .slot-label { font-size: 12px; }
+    body.bigger-text .slot-title { font-size: 15px; }
+    body.bigger-text .slot-meta { font-size: 13px; }
+    body.bigger-text .slot-timer { font-size: 24px; }
+    body.bigger-text .slot-card.open .slot-timer { font-size: 18px; }
+    body.bigger-text .visitor-title { font-size: 14px; }
+    body.bigger-text .photo-status,
+    body.bigger-text .auth-error,
+    body.bigger-text .link-btn,
+    body.bigger-text #msg,
+    body.bigger-text #settingsMsg { font-size: 13px; }
+    body.bigger-text button { font-size: 14px; padding: 10px; }
   </style>
 </head>
 <body>
@@ -367,17 +437,25 @@
     </div>
   </div>
 
-  <!-- SETTINGS VIEW (Export / Import) -->
+  <!-- SETTINGS VIEW (Display, Export / Import, Disclaimer) -->
   <div id="settingsView" class="hidden">
     <div class="settings-header">
-      <span class="settings-heading">⚙️ Settings &amp; Backup</span>
+      <span class="settings-heading">⚙️ Settings</span>
       <button id="backToAppBtn" type="button" class="icon-btn">← Back</button>
     </div>
 
     <div class="settings-card">
-      <div class="settings-title">Encrypted Data Backup</div>
+      <div class="settings-title">Display</div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="biggerTextCheck" />
+        <span>Bigger text</span>
+      </label>
+    </div>
+
+    <div class="settings-card">
+      <div class="settings-title">Backup</div>
       <div class="settings-desc">
-        Export downloads an AES-256 encrypted <strong>.json</strong> file containing your visitor details and photos (protected by your master password). Import restores visitors from a previous backup.
+        Export downloads an AES-256 encrypted <strong>.json</strong> file containing your visitor details and photos. Import restores visitors from a previous backup.
       </div>
       <div class="settings-btn-row">
         <button id="exportBtn" type="button">⬇ Export Data</button>
@@ -395,6 +473,12 @@
       </div>
 
       <div id="settingsMsg"></div>
+    </div>
+
+    <div class="disclaimer-box">
+      <p><strong>Privacy &amp; Security Disclaimer:</strong> This extension does not store any data externally or send any user data to any backend API. All details stay encrypted locally on your own browser.</p>
+      <p><strong>Stay Safe:</strong> Never submit sensitive personal data (Aadhaar, Passport, or photos) to any Google Forms or Microsoft Forms, and do not click on unknown links.</p>
+      <p>Not affiliated with Shri Mahakaleshwar Temple Management Committee.</p>
     </div>
   </div>
 
