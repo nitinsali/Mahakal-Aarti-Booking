@@ -8,21 +8,245 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       width: 390px;
       margin: 0;
-      padding: 12px;
-      background: #fdfaf5;
+      padding: 10px 12px;
+      background: #ffffff;
       color: #222;
     }
-    h2 {
-      margin: 0 0 10px;
-      font-size: 16px;
-      color: #8b1e16;
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       border-bottom: 2px solid #e2c08d;
-      padding-bottom: 6px;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
     }
+    h2 {
+      margin: 0;
+      font-size: 15px;
+      color: #8b1e16;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn {
+      flex: 0 0 auto;
+      background: #f5ebe0;
+      color: #8b1e16;
+      border: 1px solid #e2c08d;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .icon-btn:hover {
+      background: #ebd8c3;
+    }
+    .icon-btn.active {
+      background: #8b1e16;
+      color: #fff;
+      border-color: #8b1e16;
+    }
+    .hidden {
+      display: none !important;
+    }
+    /* Auth / Lock Screen & Settings Cards */
+    .auth-card, .settings-card {
+      background: #fbf5ec;
+      border: 1px solid #f0e3cf;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .auth-title, .settings-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #8b1e16;
+      margin-bottom: 4px;
+    }
+    .auth-desc, .settings-desc {
+      font-size: 11px;
+      color: #555;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .auth-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 7px 9px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+    .auth-btn {
+      width: 100%;
+      padding: 8px;
+      background: #8b1e16;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .auth-error {
+      font-size: 11px;
+      color: #c62828;
+      font-weight: 600;
+      margin-top: 6px;
+      min-height: 14px;
+    }
+    .forgot-wrap {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #eadcc9;
+      text-align: center;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: #c62828;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .confirm-reset {
+      background: #fdecea;
+      border: 1px solid #f5c2c0;
+      border-radius: 6px;
+      padding: 8px;
+      margin-top: 8px;
+      text-align: left;
+    }
+    .confirm-reset p {
+      margin: 0 0 8px;
+      font-size: 11px;
+      color: #8b1e16;
+      line-height: 1.35;
+    }
+    .confirm-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-danger {
+      background: #c62828;
+      color: #fff;
+      padding: 6px;
+      font-size: 11px;
+    }
+    .btn-cancel {
+      background: #e0e0e0;
+      color: #333;
+      padding: 6px;
+      font-size: 11px;
+    }
+    /* Settings View Specific */
+    .settings-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .settings-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: #333;
+    }
+    .settings-btn-row {
+      display: flex;
+      gap: 8px;
+    }
+    #exportBtn { background: #1976d2; color: #fff; }
+    #importBtn { background: #2e7d32; color: #fff; }
+    .import-pass-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #eadcc9;
+    }
+    .import-filename {
+      font-size: 11px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
+    #settingsMsg {
+      font-size: 11px;
+      margin-top: 6px;
+      text-align: center;
+      font-weight: 600;
+      min-height: 14px;
+    }
+    /* Main App Styles */
     .top-bar {
       display: flex;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+    }
+    .slot-card {
+      background: #fbf5ec;
+      border: 1px solid #f0e3cf;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .slot-card.urgent {
+      background: #fdecea;
+      border-color: #f5c2c0;
+    }
+    .slot-card.open {
+      background: #edf7ed;
+      border-color: #c8e6c9;
+    }
+    .slot-info {
+      min-width: 0;
+    }
+    .slot-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #777;
+      margin-bottom: 1px;
+    }
+    .slot-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .slot-meta {
+      font-size: 11px;
+      color: #5f5f5f;
+    }
+    .slot-timer {
+      font-size: 20px;
+      font-weight: 800;
+      color: #b84400;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .slot-card.urgent .slot-timer {
+      color: #c62828;
+    }
+    .slot-card.open .slot-timer {
+      color: #2e7d32;
+      font-size: 15px;
     }
     .field-group {
       flex: 1;
@@ -32,53 +256,53 @@
     label {
       font-size: 11px;
       font-weight: 600;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
       color: #555;
     }
     select, input[type="text"], input[type="number"] {
-      padding: 6px 8px;
+      padding: 5px 7px;
       border: 1px solid #ccc;
       border-radius: 4px;
       font-size: 12px;
       background: #fff;
     }
     .visitor-card {
-      background: #fff;
+      background: #fdfaf5;
       border: 1px solid #e0d4c3;
       border-radius: 6px;
-      padding: 10px;
-      margin-bottom: 10px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .visitor-title {
       font-size: 12px;
       font-weight: 700;
       color: #8b1e16;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .photo-status {
-      font-size: 11px;
+      font-size: 10px;
       color: #2e7d32;
       margin-top: 2px;
     }
     .actions {
       display: flex;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
       position: sticky;
       bottom: 0;
-      background: #fdfaf5;
+      background: #ffffff;
       padding-top: 6px;
     }
     button {
       flex: 1;
-      padding: 9px;
+      padding: 8px;
       border: none;
       border-radius: 5px;
       font-weight: 700;
@@ -90,7 +314,7 @@
     #stopBtn { background: #c62828; color: #fff; }
     #msg {
       font-size: 11px;
-      margin-top: 6px;
+      margin-top: 5px;
       text-align: center;
       font-weight: 600;
       color: #333;
@@ -98,37 +322,123 @@
   </style>
 </head>
 <body>
-  <h2>Mahakal Aarti Auto-Booker</h2>
-
-  <div class="top-bar">
-    <div class="field-group" style="flex: 1.5;">
-      <label for="aartiType">Select Aarti</label>
-      <select id="aartiType">
-        <option value="bhasmaarti">Tatkal Bhasmaarti (8:00 AM)</option>
-        <option value="sandhya-aarti">Sandhya Aarti (12:00 PM)</option>
-        <option value="shayan-aarti">Shayan Aarti (4:00 PM)</option>
-      </select>
-    </div>
-    <div class="field-group">
-      <label for="numPersons">Visitors (1–5)</label>
-      <select id="numPersons">
-        <option value="1">1</option>
-        <option value="2" selected>2</option>
-        <option value="3">3</option>
-        <option value="4">4</option>
-        <option value="5">5</option>
-      </select>
+  <div class="header-bar">
+    <h2>Mahakal Aarti Auto-Booker</h2>
+    <div class="header-actions">
+      <button id="settingsBtn" type="button" class="icon-btn hidden" title="Settings & Data Backup">⚙️</button>
+      <button id="lockBtn" type="button" class="icon-btn hidden" title="Lock vault & clear session">🔒 Lock</button>
     </div>
   </div>
 
-  <div id="visitorsContainer"></div>
+  <!-- AUTH / LOCK VIEW -->
+  <div id="authView" class="hidden">
+    <!-- First-time Setup -->
+    <div id="setupBox" class="auth-card hidden">
+      <div class="auth-title">🔐 Set Master Password</div>
+      <div class="auth-desc" id="setupDesc">
+        Protect saved visitor names, ID numbers, and face photos with local AES-256 encryption.
+      </div>
+      <input type="password" id="newPass" class="auth-input" placeholder="Create master password (min 4 chars)" />
+      <input type="password" id="confirmPass" class="auth-input" placeholder="Confirm master password" />
+      <button id="setPassBtn" type="button" class="auth-btn">Set Password &amp; Unlock</button>
+      <div id="setupErr" class="auth-error"></div>
+    </div>
 
-  <div class="actions">
-    <button id="saveBtn" type="button">Save Details</button>
-    <button id="startBtn" type="button">Start Auto-Booker</button>
-    <button id="stopBtn" type="button">Stop</button>
+    <!-- Returning Unlock -->
+    <div id="unlockBox" class="auth-card hidden">
+      <div class="auth-title">🔒 Vault Locked</div>
+      <div class="auth-desc">
+        Enter your master password to unlock saved visitor details.
+      </div>
+      <input type="password" id="unlockPass" class="auth-input" placeholder="Enter master password" />
+      <button id="unlockBtn" type="button" class="auth-btn">Unlock</button>
+      <div id="unlockErr" class="auth-error"></div>
+
+      <div class="forgot-wrap">
+        <button id="forgotBtn" type="button" class="link-btn">Forgot password? Clear all data</button>
+        <div id="confirmResetBox" class="confirm-reset hidden">
+          <p><strong>Warning:</strong> This will permanently erase all saved visitor names, ID numbers, and photos so you can set a new password.</p>
+          <div class="confirm-actions">
+            <button id="confirmResetBtn" type="button" class="btn-danger">Yes, Clear All Data</button>
+            <button id="cancelResetBtn" type="button" class="btn-cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-  <div id="msg"></div>
+
+  <!-- SETTINGS VIEW (Export / Import) -->
+  <div id="settingsView" class="hidden">
+    <div class="settings-header">
+      <span class="settings-heading">⚙️ Settings &amp; Backup</span>
+      <button id="backToAppBtn" type="button" class="icon-btn">← Back</button>
+    </div>
+
+    <div class="settings-card">
+      <div class="settings-title">Encrypted Data Backup</div>
+      <div class="settings-desc">
+        Export downloads an AES-256 encrypted <strong>.json</strong> file containing your visitor details and photos (protected by your master password). Import restores visitors from a previous backup.
+      </div>
+      <div class="settings-btn-row">
+        <button id="exportBtn" type="button">⬇ Export Data</button>
+        <button id="importBtn" type="button">⬆ Import Data</button>
+      </div>
+      <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+
+      <div id="importPassBox" class="import-pass-box hidden">
+        <div id="importFileName" class="import-filename"></div>
+        <input type="password" id="importPassInput" class="auth-input" placeholder="Enter backup's master password" />
+        <div class="confirm-actions">
+          <button id="confirmImportBtn" type="button" style="background:#2e7d32;color:#fff;padding:7px;font-size:11px;">Restore Backup</button>
+          <button id="cancelImportBtn" type="button" class="btn-cancel">Cancel</button>
+        </div>
+      </div>
+
+      <div id="settingsMsg"></div>
+    </div>
+  </div>
+
+  <!-- MAIN APP VIEW (Shown only when unlocked) -->
+  <div id="appView" class="hidden">
+    <div class="top-bar">
+      <div class="field-group" style="flex: 1.5;">
+        <label for="aartiType">Select Aarti</label>
+        <select id="aartiType">
+          <option value="bhasmaarti">Tatkal Bhasmaarti (8:00 AM)</option>
+          <option value="sandhya-aarti">Sandhya Aarti (12:00 PM)</option>
+          <option value="shayan-aarti">Shayan Aarti (4:00 PM)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="numPersons">Visitors (1–5)</label>
+        <select id="numPersons">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="slotCard" class="slot-card">
+      <div class="slot-info">
+        <div id="slotLabel" class="slot-label">Next slot</div>
+        <div id="slotTitle" class="slot-title">Tatkal Bhasmaarti Booking</div>
+        <div id="slotMeta" class="slot-meta">Calculating opening time...</div>
+      </div>
+      <div id="slotTimer" class="slot-timer">--:--:--</div>
+    </div>
+
+    <div id="visitorsContainer"></div>
+
+    <div class="actions">
+      <button id="saveBtn" type="button">Save Details</button>
+      <button id="startBtn" type="button">Start Auto-Booker</button>
+      <button id="stopBtn" type="button">Stop</button>
+    </div>
+    <div id="msg"></div>
+  </div>
 
   <script src="popup.js"></script>
 </body>
