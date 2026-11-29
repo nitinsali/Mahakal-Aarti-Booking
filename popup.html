@@ -327,6 +327,69 @@
       color: #2e7d32;
       margin-top: 2px;
     }
+    .clear-link-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+    .btn-clear-sm {
+      flex: 0 0 auto;
+      background: none;
+      border: none;
+      color: #c62828;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: underline;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+    .clear-confirm {
+      background: #fdecea;
+      border: 1px solid #f5c2c0;
+      border-radius: 6px;
+      padding: 7px 9px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: #8b1e16;
+    }
+    .clear-confirm p {
+      margin: 0 0 6px;
+      line-height: 1.35;
+    }
+    body.bigger-text .btn-clear-sm,
+    body.bigger-text .clear-confirm {
+      font-size: 13px;
+    }
+    .visitor-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    .visitor-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #8b1e16;
+      margin: 0;
+    }
+    .visitor-del-btn {
+      flex: 0 0 auto;
+      background: transparent;
+      border: none;
+      color: #888;
+      font-size: 13px;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .visitor-del-btn:hover {
+      background: #fdecea;
+      color: #c62828;
+    }
+    body.bigger-text .visitor-del-btn {
+      font-size: 15px;
+    }
     .actions {
       display: flex;
       gap: 8px;
@@ -516,6 +579,16 @@
 
     <div id="visitorsContainer"></div>
 
+    <div class="clear-link-row">
+      <button id="clearDetailsBtn" type="button" class="btn-clear-sm">🗑 Clear Saved Details</button>
+    </div>
+    <div id="clearConfirmBox" class="clear-confirm hidden">
+      <p><strong>Delete all saved visitor details &amp; photos?</strong> Your master password stays set.</p>
+      <div class="confirm-actions">
+        <button id="confirmClearDetailsBtn" type="button" class="btn-danger">Yes, Delete</button>
+        <button id="cancelClearDetailsBtn" type="button" class="btn-cancel">Cancel</button>
+      </div>
+    </div>
     <div class="actions">
       <button id="saveBtn" type="button">Save Details</button>
       <button id="startBtn" type="button">Start Auto-Booker</button>

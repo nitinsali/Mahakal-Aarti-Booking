@@ -9,7 +9,7 @@ const AARTI_SCHEDULE = {
   "sandhya-aarti": { hour: 12, title: "Sandhya Aarti Booking" },
   "shayan-aarti": { hour: 16, title: "Shayan Aarti Booking" }
 };
-
+const clearConfirmBox = document.getElementById("clearConfirmBox");
 function createEmptyConfig() {
   return {
     aartiType: "bhasmaarti",
@@ -201,6 +201,7 @@ function showSettingsView() {
 }
 
 function showAppView() {
+  if (clearConfirmBox) clearConfirmBox.classList.add("hidden");
   authView.classList.add("hidden");
   settingsView.classList.add("hidden");
   appView.classList.remove("hidden");
@@ -292,6 +293,21 @@ function fileToDataURL(file) {
     reader.readAsDataURL(file);
   });
 }
+function snapshotCurrentInputs() {
+  const count = parseInt(numSelect.value, 10);
+  for (let i = 0; i < count; i++) {
+    const existing = savedConfig.visitors[i] || {};
+    savedConfig.visitors[i] = {
+      ...existing,
+      name: document.getElementById(`name_${i}`)?.value.trim() ?? existing.name ?? "",
+      relationship: document.getElementById(`rel_${i}`)?.value ?? existing.relationship ?? "Self",
+      age: document.getElementById(`age_${i}`)?.value.trim() ?? existing.age ?? "",
+      gender: document.getElementById(`gender_${i}`)?.value ?? existing.gender ?? "Male",
+      idType: document.getElementById(`idType_${i}`)?.value ?? existing.idType ?? "Aadhaar Card",
+      idNumber: document.getElementById(`idNum_${i}`)?.value.trim() ?? existing.idNumber ?? ""
+    };
+  }
+}
 
 function renderVisitorCards() {
   const count = parseInt(numSelect.value, 10);
@@ -332,7 +348,10 @@ function renderVisitorCards() {
         </div>`;
 
     card.innerHTML = `
-      <div class="visitor-title">Visitor #${i + 1}</div>
+      <div class="visitor-card-header">
+        <div class="visitor-title">Visitor #${i + 1}</div>
+        <button type="button" class="visitor-del-btn" data-index="${i}" title="Delete Visitor #${i + 1}">🗑</button>
+      </div>
       <div class="grid-2">
         <div class="field-group">
           <label>Full Name *</label>
@@ -359,6 +378,26 @@ function renderVisitorCards() {
         </div>
       </div>
     `;
+
+    card.querySelector(".visitor-del-btn").addEventListener("click", async () => {
+      snapshotCurrentInputs();
+      savedConfig.visitors.splice(i, 1);
+
+      const currentCount = parseInt(numSelect.value, 10);
+      if (currentCount > 1) {
+        const nextCount = currentCount - 1;
+        savedConfig.numPersons = nextCount;
+        numSelect.value = String(nextCount);
+      }
+
+      if (activeSessionKey) {
+        await encryptAndSaveVault(savedConfig);
+      }
+
+      renderVisitorCards();
+      showMsg(`🗑 Removed Visitor #${i + 1}.`);
+    });
+
     container.appendChild(card);
   }
 }
@@ -660,6 +699,22 @@ document.getElementById("startBtn").addEventListener("click", async () => {
     showMsg("Error: " + err.message, true);
     console.error(err);
   }
+});
+document.getElementById("clearDetailsBtn").addEventListener("click", () => {
+  clearConfirmBox.classList.toggle("hidden");
+});
+
+document.getElementById("cancelClearDetailsBtn").addEventListener("click", () => {
+  clearConfirmBox.classList.add("hidden");
+});
+
+document.getElementById("confirmClearDetailsBtn").addEventListener("click", async () => {
+  savedConfig.visitors = [];
+  savedConfig.isRunning = false;
+  await encryptAndSaveVault(savedConfig);
+  clearConfirmBox.classList.add("hidden");
+  renderVisitorCards();
+  showMsg("🗑 Saved visitor details & photos deleted.");
 });
 
 document.getElementById("stopBtn").addEventListener("click", async () => {
