@@ -13,7 +13,7 @@
   const { aartiType, numPersons, visitors } = mahakalConfig;
   const activeVisitors = visitors.slice(0, numPersons);
 
-  // Render floating status pill immediately so user sees it is active
+  // Render floating status pill immediately
   document.getElementById("mab_badge")?.remove();
   const badge = document.createElement("div");
   badge.id = "mab_badge";
@@ -88,6 +88,17 @@
     fileInput.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
+  function isFormReady() {
+    const numSelect = document.querySelector('select[formcontrolname="no_of_persons"]');
+    return Boolean(numSelect && numSelect.offsetParent !== null);
+  }
+
+  function isExplicitlyClosed() {
+    if (isFormReady()) return false;
+    const text = document.body.innerText || "";
+    return /Quota .* is now full|will start from|Please visit after/i.test(text);
+  }
+
   function isOnPaymentScreen() {
     const url = window.location.href.toLowerCase();
     const keywords = ["payment", "payu", "razorpay", "billdesk", "ccavenue", "easebuzz", "gateway"];
@@ -95,11 +106,6 @@
     return /Pay Now|Proceed to Pay|Make Payment|Payment Summary|Payable Amount/i.test(
       document.body.innerText || ""
     );
-  }
-
-  function isSlotClosed() {
-    const text = document.body.innerText || "";
-    return /will start from|will be open on|Please visit after|Quota .* is now full/i.test(text);
   }
 
   function isOpeningWindowNow() {
@@ -120,9 +126,8 @@
     return true;
   }
 
-  // Wait up to 5 seconds for Angular to mount the form or closed banner
-  for (let w = 0; w < 10; w++) {
-    if (document.querySelector('select[formcontrolname="no_of_persons"]') || isSlotClosed()) break;
+  for (let w = 0; w < 12; w++) {
+    if (isFormReady() || isExplicitlyClosed()) break;
     await sleep(500);
   }
 
@@ -132,21 +137,21 @@
     return;
   }
 
-  // PHASE 1: If slot is closed, wait until opening time and hard-reload
-  if (isSlotClosed() || !document.querySelector('select[formcontrolname="no_of_persons"]')) {
+  if (!isFormReady()) {
     while (!isOpeningWindowNow()) {
       const state = await chrome.storage.local.get("mahakalConfig");
       if (!state.mahakalConfig?.isRunning) return;
       setStatus(`⏳ Armed for ${aartiType.toUpperCase()} — waiting for opening time (${new Date().toLocaleTimeString()})...`);
       await sleep(1000);
     }
-    setStatus("🔄 Refreshing page to unlock form...");
-    await sleep(900);
-    window.location.reload();
-    return;
+    setStatus("🔄 Form not loaded yet — refreshing page...");
+    await sleep(1500);
+    if (!isFormReady()) {
+      window.location.reload();
+      return;
+    }
   }
 
-  // PHASE 2: Form is open -> Autofill & Submit Retry Loop
   setStatus("🟢 Form open! Filling visitor details...");
 
   const visitorFiles = activeVisitors.map((v, idx) =>
@@ -181,7 +186,7 @@
         if (fileInput) setAngularFile(fileInput, visitorFiles[i]);
       }
 
-      // 3. Conditional fields
+      // 3. Conditional fields: Relationship (Bhasmaarti) vs Age + Gender (Sandhya / Shayan)
       if (aartiType === "bhasmaarti") {
         const relSelect = row.querySelector('select[formcontrolname="relationship_id"]');
         if (relSelect && v.relationship) setAngularSelect(relSelect, v.relationship);
@@ -230,10 +235,22 @@
 
     const ready = await fillForm();
     if (ready) {
-      const continueBtn = Array.from(document.querySelectorAll('button[type="submit"]')).find(
-        (b) => b.textContent.trim() === "Continue"
-      );
+      await sleep(300);
+
+      // Matches <div class="button_wrap"><button class="btn btn-primary">Continue</button></div>
+      // as well as Bhasmaarti's <button type="submit" name="send" class="btn btn-primary">Continue</button>
+      const continueBtn =
+        document.querySelector(".button_wrap button.btn-primary") ||
+        Array.from(document.querySelectorAll("button")).find(
+          (b) => b.textContent.trim().toLowerCase() === "continue" && b.offsetParent !== null
+        );
+
       if (continueBtn && !continueBtn.disabled) {
+        setStatus(`🖱️ Clicking Continue (Attempt #${attempt})...`);
+        continueBtn.scrollIntoView({ behavior: "instant", block: "center" });
+        continueBtn.focus();
+        continueBtn.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
+        continueBtn.dispatchEvent(new MouseEvent("mouseup", { bubbles: true, cancelable: true }));
         continueBtn.click();
       }
     }
